@@ -23,7 +23,7 @@ concurrency:
 # `profile` goes to the three workflows it changes: quick skips the asan
 # containers, valgrind and cran-special. lto and rchk take minutes either
 # way and run on every pull request, as does analyzers. gctorture has its own caller,
-# gctorture.yaml, with step 20 on a dispatch.
+# gctorture.yaml, with step 100 on a dispatch.
 jobs:
   sanitizers:
     # Decided without a runner (ci.md, Labels); the gate inside repeats it.

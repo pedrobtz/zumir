@@ -227,7 +227,7 @@ and `cran-release.yaml`, which hold a write token and are pinned to a commit:
   without `-fanalyzer`, which ran GCC out of memory on c2mir
   (pedrobtz/r-actions#113). A new wrapper that includes MIR joins the list.
 - `gctorture.yaml`: the wide step on pull requests under a 10-minute
-  budget; step 20 on dispatch.
+  budget; step 100 on dispatch.
 - `platforms.yaml`: `tools/ci/platform.sh` on macOS arm64, Windows and
   Linux x86-64 and aarch64 (macOS x86-64 too on dispatch): MIR's own
   tests on the vendored copy, the symbol guards, on Linux the build with

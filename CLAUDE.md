@@ -262,10 +262,19 @@ and `cran-release.yaml`, which hold a write token and are pinned to a commit:
 pinned to a commit past the only one (D2), so it would always report a
 difference.
 
-Every job tests the labels in its `if:` (`ci.md`, Labels). There is no
-schedule (#53 removed them before the repository went private): main's
-full set is a dispatch on its head, which the readiness and release
-commits always get. The tests resolve r-actions' `profile: auto` with
+Every job tests the labels in its `if:` (`ci.md`, Labels). The readiness
+and release commits always get a dispatch of main's full set.
+
+Main is checked weekly: `R-CMD-check.yaml`, `coverage.yaml`,
+`alloc-failure.yaml`, `assurance.yaml`, `fuzz.yaml`, `gctorture.yaml`,
+`mutation.yaml`, `native-checks.yaml`, `platforms.yaml`, `vendor.yaml` run
+on Saturdays between 08:13 and 08:58 UTC, five minutes apart, in the
+package's own slot of the portfolio's weekend window. The `schedule:`
+triggers were removed on 2026-11-15, while the repository was private and
+Actions minutes were metered, and restored on 2026-12-22 now that it is
+public.
+
+The tests resolve r-actions' `profile: auto` with
 `full_profile()` (`helper-child.R`). The roadmap marks Stages 2 to 9
 `full`, with the closing three.
 

@@ -9,14 +9,16 @@
 on:
   # No `push:`. A pull request already checks its merge with main, so the
   # push after merge would check the same tree again, in every package at
-  # once. With no schedule (removed before the repository went private,
-  # #53), main's full checks are a dispatch on its head: the readiness and
-  # release commits always get one (ci.md).
+  # once. Main's full checks run on the weekly schedule (restored
+  # 2026-12-22, the repository public again) and on a dispatch of its head:
+  # the readiness and release commits always get one (ci.md).
   # `labeled`/`unlabeled` so that adding or removing a CI label (`full-ci`,
   # `ci:minimal`, `skip-ci:<workflow>`) reruns it.
   pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled]
   workflow_dispatch:
+  schedule:
+    - cron: "53 8 * * 6"
 
 name: platforms
 

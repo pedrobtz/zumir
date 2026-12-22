@@ -8,6 +8,8 @@
 on:
   pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled]
+  schedule:
+    - cron: "33 8 * * 6"
   workflow_dispatch:
 
 name: fuzz

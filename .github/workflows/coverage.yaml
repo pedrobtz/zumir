@@ -2,8 +2,10 @@ on:
   # `labeled`/`unlabeled` so that adding or removing a CI label reruns it.
   pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled]
-  # On demand on main rather than on every push to it; the badge follows
+  # Weekly on main rather than on every push to it; the badge follows
   # (r-actions README, "Pushes to main").
+  schedule:
+    - cron: "18 8 * * 6"
   workflow_dispatch:
 
 name: coverage

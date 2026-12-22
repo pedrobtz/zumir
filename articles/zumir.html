@@ -110,9 +110,9 @@ machine.</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 5</span></span></span>
 <span><span class="co">#&gt;   expression      min   median `itr/sec` mem_alloc</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;bch:expr&gt;</span> <span style="color: #949494; font-style: italic;">&lt;bch:tm&gt;</span> <span style="color: #949494; font-style: italic;">&lt;bch:tm&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;bch:byt&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> csum_r(x)   59.59ms  60.24ms      16.6    7.63MB</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> csum(x)       3.8ms   4.03ms     246.     7.63MB</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> cumsum(x)    4.27ms   4.49ms     225.     7.63MB</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> csum_r(x)   60.92ms  61.16ms      16.3    7.63MB</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> csum(x)      3.78ms   4.03ms     248.     7.63MB</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> cumsum(x)    4.16ms    4.3ms     231.     7.63MB</span></span></code></pre></div>
 <p>So <code><a href="../reference/mir_compile.html">mir_compile()</a></code> pays off for a loop that R has no
 built-in for. Examples are a recurrence, where each step needs the one
 before it, a loop that stops early, and one pass that does what several
@@ -158,9 +158,9 @@ interrupt.</p>
 <span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 5</span></span></span>
 <span><span class="co">#&gt;   expression         min   median `itr/sec` mem_alloc</span></span>
 <span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;bch:expr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;bch:tm&gt;</span> <span style="color: #949494; font-style: italic;">&lt;bch:tm&gt;</span>     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;bch:byt&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> csum(x)         1.47ms   4.14ms      247.    7.63MB</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> csum_c(x = x)   1.05ms    3.6ms      287.    7.63MB</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> cumsum(x)       4.19ms   4.36ms      230.    7.63MB</span></span></code></pre></div>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> csum(x)         1.45ms      4ms      253.    7.63MB</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> csum_c(x = x)   1.05ms    3.6ms      282.    7.63MB</span></span>
+<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> cumsum(x)       4.12ms   4.26ms      233.    7.63MB</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="return-a-value">Return a value<a class="anchor" aria-label="anchor" href="#return-a-value"></a>

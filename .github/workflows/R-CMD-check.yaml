@@ -1,14 +1,16 @@
 on:
   # No `push:`. A pull request already checks its merge with main, so the
   # push after merge would check the same tree again, in every package at
-  # once. With no schedule (removed before the repository went private,
-  # #53), main's full checks are a dispatch on its head: the readiness and
-  # release commits always get one (ci.md).
+  # once. Main's full checks run on the weekly schedule (restored
+  # 2026-12-22, the repository public again) and on a dispatch of its head:
+  # the readiness and release commits always get one (ci.md).
   # `labeled`/`unlabeled` so that adding or removing a CI label (`full-ci`,
   # `ci:minimal`, `skip-ci:<workflow>`) reruns it.
   pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled]
-  # The full set runs on demand: `gh workflow run R-CMD-check.yaml --ref main`.
+  # The full set runs weekly and on demand: `gh workflow run R-CMD-check.yaml --ref main`.
+  schedule:
+    - cron: "13 8 * * 6"
   workflow_dispatch:
 
 name: R-CMD-check

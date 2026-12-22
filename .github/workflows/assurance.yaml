@@ -5,7 +5,9 @@
 on:
   pull_request:
   # No `push:`: a pull request already checks its merge with main, and a
-  # dispatch checks main's head (r-actions README, "Pushes to main").
+  # the schedule and a dispatch check main's head (r-actions README, "Pushes to main").
+  schedule:
+    - cron: "28 8 * * 6"
   workflow_dispatch:
 
 name: assurance

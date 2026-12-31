@@ -161,9 +161,9 @@ bench::mark(
 #> # A tibble: 3 × 5
 #>   expression       min   median `itr/sec` mem_alloc
 #>   <bch:expr>  <bch:tm> <bch:tm>     <dbl> <bch:byt>
-#> 1 R             1.28ms   1.31ms      762.    18.8KB
-#> 2 mir_compile  74.71µs  78.62µs    12494.    18.8KB
-#> 3 cfunction    41.74µs  42.63µs    22507.    18.8KB
+#> 1 R             1.15ms   1.19ms      841.    18.8KB
+#> 2 mir_compile  74.98µs  79.05µs    12440.    18.8KB
+#> 3 cfunction    41.82µs  49.08µs    20769.    18.8KB
 ```
 
 ## Where zupmxode goes further

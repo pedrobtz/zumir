@@ -53,9 +53,9 @@ bench::mark(csum_r(x), csum(x), cumsum(x), min_iterations = 10)[, 1:5]
 #> # A tibble: 3 × 5
 #>   expression      min   median `itr/sec` mem_alloc
 #>   <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>
-#> 1 csum_r(x)   60.92ms  61.16ms      16.3    7.63MB
-#> 2 csum(x)      3.78ms   4.03ms     248.     7.63MB
-#> 3 cumsum(x)    4.16ms    4.3ms     231.     7.63MB
+#> 1 csum_r(x)   58.74ms  59.53ms      16.8    7.63MB
+#> 2 csum(x)      3.77ms   4.12ms     243.     7.63MB
+#> 3 cumsum(x)    4.15ms   4.45ms     227.     7.63MB
 ```
 
 So
@@ -111,9 +111,9 @@ bench::mark(csum(x), csum_c(x = x), cumsum(x), min_iterations = 10)[, 1:5]
 #> # A tibble: 3 × 5
 #>   expression         min   median `itr/sec` mem_alloc
 #>   <bch:expr>    <bch:tm> <bch:tm>     <dbl> <bch:byt>
-#> 1 csum(x)         1.45ms      4ms      253.    7.63MB
-#> 2 csum_c(x = x)   1.05ms    3.6ms      282.    7.63MB
-#> 3 cumsum(x)       4.12ms   4.26ms      233.    7.63MB
+#> 1 csum(x)         3.87ms   4.07ms      242.    7.63MB
+#> 2 csum_c(x = x)    3.4ms   3.73ms      267.    7.63MB
+#> 3 cumsum(x)       4.12ms   4.41ms      230.    7.63MB
 ```
 
 ## Return a value
